@@ -10,3 +10,6 @@ My SQL learning journey with Apna College Sigma 12.
 ## Progress
 
 - [x] Video 1 - What is a Database?
+- [x] Video 2 - What is a SQL?
+- [x] Video 1 -  SQL vs NoSQL
+- [x] Video 1 - What is a Table?
