@@ -155,3 +155,163 @@ SHOW CREATE TABLE student;
 - UNIQUE prevents duplicate values.
 - DEFAULT supplies a predefined value when one is not provided.
 - ALTER TABLE allows us to add or modify constraints in an existing table.
+
+
+# Primary Key and Foreign Key in SQL
+
+## 1. Primary Key
+
+A **Primary Key** is a column (or combination of columns) that uniquely identifies each row in a table.
+
+### Example
+
+```sql
+CREATE TABLE user (
+    id INT PRIMARY KEY,
+    name VARCHAR(30)
+);
+```
+
+Here, `id` is the Primary Key.
+
+### Rules of Primary Key
+
+- Every value must be unique.
+- Cannot contain NULL values.
+- A table can have only one Primary Key constraint.
+- A Primary Key can consist of multiple columns (Composite Primary Key).
+
+## 2. Foreign Key
+
+A **Foreign Key** is a column that creates a relationship between two tables by referencing a key in another table.
+
+### Example
+
+```sql
+CREATE TABLE post (
+    id INT PRIMARY KEY,
+    content VARCHAR(50),
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES user(id)
+);
+```
+
+Here:
+- `user_id` is the Foreign Key.
+- `user(id)` refers to the `id` column in the `user` table.
+- It connects each post to the user who created it.
+
+### Example Data
+
+**User Table**
+
+| id (PK) | name |
+|---|---|
+| 1 | Pavan |
+| 2 | Rahul |
+
+**Post Table**
+
+| id (PK) | content | user_id (FK) |
+|---|---|---|
+| 101 | Hello World | 1 |
+| 102 | Learning SQL | 1 |
+| 103 | Good Morning | 2 |
+
+In this example:
+- Pavan (`id = 1`) created two posts.
+- Rahul (`id = 2`) created one post.
+
+### Rules of Foreign Key
+
+- A Foreign Key references a Primary Key or another eligible unique key in another table.
+- It maintains referential integrity.
+- It prevents inserting a non-NULL reference value that does not exist in the referenced table.
+- It can contain duplicate values.
+- It can contain NULL values unless declared NOT NULL.
+- A table can have multiple Foreign Keys.
+
+## 3. Primary Key vs Foreign Key
+
+| Primary Key | Foreign Key |
+|---|---|
+| Uniquely identifies a row | Creates a relationship between tables |
+| Must contain unique values | Can contain duplicate values |
+| Cannot be NULL | Can be NULL unless restricted |
+| One Primary Key constraint per table | Multiple Foreign Key constraints allowed |
+| Identifies records | References another table's key |
+
+## 4. Why Do We Need Them?
+
+Consider an Instagram database:
+
+- `user` table stores user information.
+- `post` table stores posts.
+- Primary Key identifies each user and each post.
+- Foreign Key connects each post to its creator.
+
+Without Foreign Keys, a post could refer to a user ID that does not exist, resulting in inconsistent data.
+
+## 5. SQL Syntax
+
+### Creating a Primary Key
+
+```sql
+CREATE TABLE user (
+    id INT PRIMARY KEY,
+    name VARCHAR(30)
+);
+```
+
+### Creating a Foreign Key
+
+```sql
+CREATE TABLE post (
+    id INT PRIMARY KEY,
+    content VARCHAR(50),
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES user(id)
+);
+```
+
+### Adding a Primary Key to an Existing Table
+
+```sql
+ALTER TABLE user
+ADD PRIMARY KEY (id);
+```
+
+### Adding a Foreign Key to an Existing Table
+
+```sql
+ALTER TABLE post
+ADD CONSTRAINT fk_user
+FOREIGN KEY (user_id) REFERENCES user(id);
+```
+
+## 6. Primary Key vs UNIQUE
+
+```sql
+ALTER TABLE user
+MODIFY COLUMN id INT UNIQUE;
+```
+
+The UNIQUE constraint prevents duplicate values, but it is not the same as a Primary Key.
+
+| PRIMARY KEY | UNIQUE |
+|---|---|
+| Does not allow NULL | Can allow NULL |
+| Prevents duplicate values | Prevents duplicate values |
+| Only one PK constraint per table | Multiple UNIQUE constraints allowed |
+| Identifies each row | Ensures uniqueness |
+
+**Important:** A Foreign Key can reference a suitable UNIQUE key or Primary Key. Therefore, the `UNIQUE` constraint on `user.id` in our example allows `post.user_id` to reference it.
+
+For a typical user table, `id INT PRIMARY KEY` is generally the better choice.
+
+## Quick Revision
+
+- **Primary Key:** Uniquely identifies a record.
+- **Foreign Key:** Connects a record to another table.
+- **Referential Integrity:** Ensures relationships between tables remain valid.
+- **Composite Primary Key:** A Primary Key made using multiple columns.
