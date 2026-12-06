@@ -315,3 +315,5 @@ For a typical user table, `id INT PRIMARY KEY` is generally the better choice.
 - **Foreign Key:** Connects a record to another table.
 - **Referential Integrity:** Ensures relationships between tables remain valid.
 - **Composite Primary Key:** A Primary Key made using multiple columns.
+
+//more about PRIMARY KEY AND FOREIGN KEY
