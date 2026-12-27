@@ -238,3 +238,98 @@ WHERE age = 19 OR (age = 21 AND name LIKE 'R%');
 ## Summary
 
 The WHERE clause is one of the most important SQL features because it allows us to retrieve, update or delete specific records instead of affecting the entire table.
+
+# SQL ORDER BY and LIMIT
+
+## 1. ORDER BY Clause
+
+`ORDER BY` sorts records based on a specified column.
+
+### Syntax
+```sql
+SELECT *
+FROM table_name
+ORDER BY column_name ASC;
+```
+
+- `ASC` – Ascending order (default)
+- `DESC` – Descending order
+
+### Examples
+```sql
+-- Sort by age (smallest to largest)
+SELECT * FROM student
+ORDER BY age ASC;
+
+-- Sort by age (largest to smallest)
+SELECT * FROM student
+ORDER BY age DESC;
+```
+
+## 2. ORDER BY Multiple Columns
+
+Sort by one column, then use another column to break ties.
+
+```sql
+SELECT * FROM student
+ORDER BY age ASC, name ASC;
+```
+
+## 3. LIMIT Clause
+
+`LIMIT` restricts the number of rows returned.
+
+### Syntax
+```sql
+SELECT *
+FROM table_name
+LIMIT number;
+```
+
+### Example
+```sql
+SELECT * FROM student
+LIMIT 3;
+```
+
+Returns at most 3 rows.
+
+## 4. ORDER BY with LIMIT
+
+Used to retrieve specific records based on sorting.
+
+```sql
+-- Top 3 oldest students
+SELECT * FROM student
+ORDER BY age DESC
+LIMIT 3;
+
+-- Youngest student
+SELECT * FROM student
+ORDER BY age ASC
+LIMIT 1;
+```
+
+## 5. LIMIT with OFFSET
+
+`OFFSET` skips a specified number of rows.
+
+```sql
+SELECT * FROM student
+LIMIT 2 OFFSET 1;
+```
+
+Skips the first row and returns the next 2 rows.
+
+## Quick Summary
+
+| Clause | Purpose |
+|---|---|
+| ORDER BY | Sorts records |
+| ASC | Ascending order |
+| DESC | Descending order |
+| LIMIT | Restricts rows returned |
+| OFFSET | Skips rows |
+
+**Note:** Without ORDER BY, SQL does not guarantee the order of returned rows.
+
