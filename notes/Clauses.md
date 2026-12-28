@@ -403,3 +403,75 @@ Creates groups based on unique combinations of city and gender.
 
 `GROUP BY` is used to summarize data category-wise using aggregate functions.
 
+# SQL HAVING Clause
+
+## 1. What is HAVING?
+
+The `HAVING` clause is used to filter groups created by the `GROUP BY` clause based on a condition.
+
+It is commonly used with aggregate functions.
+
+## 2. Syntax
+
+```sql
+SELECT column_name, AGGREGATE_FUNCTION(column_name)
+FROM table_name
+GROUP BY column_name
+HAVING condition;
+```
+
+## 3. Example
+
+```sql
+SELECT city, AVG(marks)
+FROM students
+GROUP BY city
+HAVING AVG(marks) > 75;
+```
+
+Returns cities whose average student marks are greater than 75.
+
+## 4. HAVING with COUNT()
+
+```sql
+SELECT city, COUNT(*)
+FROM students
+GROUP BY city
+HAVING COUNT(*) > 5;
+```
+
+Returns cities having more than 5 students.
+
+## 5. WHERE vs HAVING
+
+| WHERE | HAVING |
+|---|---|
+| Filters individual rows | Filters groups |
+| Applied before grouping | Applied after grouping |
+| Generally used before GROUP BY | Used after GROUP BY |
+| Cannot directly filter aggregate results | Commonly filters aggregate results |
+
+## 6. WHERE and HAVING Together
+
+```sql
+SELECT city, AVG(marks)
+FROM students
+WHERE marks > 40
+GROUP BY city
+HAVING AVG(marks) > 75;
+```
+
+- `WHERE` filters students whose marks are above 40.
+- `GROUP BY` groups the remaining students by city.
+- `HAVING` filters cities whose average marks are above 75.
+
+## 7. Important Points
+
+- `HAVING` is commonly used with `GROUP BY`.
+- It filters grouped results.
+- It supports aggregate functions like `AVG()`, `COUNT()` and `SUM()`.
+- `WHERE` filters rows; `HAVING` filters groups.
+
+## Summary
+
+`HAVING` is used to filter grouped data based on aggregate conditions.
