@@ -475,3 +475,19 @@ HAVING AVG(marks) > 75;
 ## Summary
 
 `HAVING` is used to filter grouped data based on aggregate conditions.
+
+
+
+
+# SQL General Query Order
+
+## 1. SQL Query Syntax Order
+
+```sql
+SELECT column_name, AGGREGATE_FUNCTION(column_name)
+FROM table_name
+WHERE condition
+GROUP BY column_name
+HAVING group_condition
+ORDER BY column_name ASC
+LIMIT number;
