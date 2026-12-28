@@ -333,3 +333,73 @@ Skips the first row and returns the next 2 rows.
 
 **Note:** Without ORDER BY, SQL does not guarantee the order of returned rows.
 
+# SQL GROUP BY Clause
+
+## 1. What is GROUP BY?
+
+The `GROUP BY` clause groups rows that have the same values in a specified column.
+
+It is commonly used with aggregate functions such as `COUNT()`, `SUM()`, `AVG()`, `MAX()` and `MIN()`.
+
+## 2. Syntax
+
+```sql
+SELECT column_name, AGGREGATE_FUNCTION(column_name)
+FROM table_name
+GROUP BY column_name;
+```
+
+## 3. Example
+
+```sql
+SELECT city, AVG(marks)
+FROM students
+GROUP BY city;
+```
+
+This groups students by city and calculates the average marks of each city.
+
+## 4. GROUP BY with COUNT()
+
+```sql
+SELECT city, COUNT(*)
+FROM students
+GROUP BY city;
+```
+
+Counts the number of students in each city.
+
+## 5. GROUP BY with ORDER BY
+
+```sql
+SELECT city, AVG(marks) AS average_marks
+FROM students
+GROUP BY city
+ORDER BY average_marks ASC;
+```
+
+Groups students by city and sorts cities based on their average marks from lowest to highest.
+
+## 6. GROUP BY Multiple Columns
+
+```sql
+SELECT city, gender, COUNT(*)
+FROM students
+GROUP BY city, gender;
+```
+
+Creates groups based on unique combinations of city and gender.
+
+## 7. Important Points
+
+- `GROUP BY` combines rows with matching values into groups.
+- It is commonly used with aggregate functions.
+- Each group produces one result row.
+- In standard SQL, selected columns must generally be grouped or aggregated.
+- `ORDER BY` sorts the grouped results.
+- `WHERE` filters rows before grouping.
+
+## Summary
+
+`GROUP BY` is used to summarize data category-wise using aggregate functions.
+
